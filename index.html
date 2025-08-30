@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Public TestFlight Links</title>
+</head>
+<body>
+  <h1>Public TestFlight Links</h1>
+  <ul id="results">Loading...</ul>
+
+  <script>
+    async function fetchLinks() {
+      const query = "site:testflight.apple.com join";
+      const apiUrl = `https://searx.be/search?q=${encodeURIComponent(query)}&format=json`;
+
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+
+        const resultsEl = document.getElementById("results");
+        resultsEl.innerHTML = "";
+
+        data.results.forEach(r => {
+          if (r.url.includes("testflight.apple.com/join")) {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = r.url;
+            a.textContent = r.url;
+            li.appendChild(a);
+            resultsEl.appendChild(li);
+          }
+        });
+      } catch (err) {
+        document.getElementById("results").innerHTML = "Error fetching results.";
+        console.error(err);
+      }
+    }
+
+    fetchLinks();
+  </script>
+</body>
+</html>
